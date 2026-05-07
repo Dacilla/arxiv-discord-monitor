@@ -1,0 +1,15 @@
+[Unit]
+Description=arXiv to Discord Monitor
+After=network.target
+
+[Service]
+Type=simple
+User=your_linux_user
+WorkingDirectory=/opt/arxiv-discord-monitor
+Environment="PATH=/opt/arxiv-discord-monitor/venv/bin"
+ExecStart=/opt/arxiv-discord-monitor/venv/bin/python -m app.main run
+Restart=on-failure
+RestartSec=60
+
+[Install]
+WantedBy=multi-user.target

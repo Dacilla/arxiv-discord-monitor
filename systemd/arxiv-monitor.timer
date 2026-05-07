@@ -1,0 +1,10 @@
+[Unit]
+Description=arXiv to Discord Monitor Daily Timer
+Requires=arxiv-monitor.service
+
+[Timer]
+OnCalendar=daily
+Persistent=true
+
+[Install]
+WantedBy=timers.target
